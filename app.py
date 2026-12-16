@@ -538,7 +538,9 @@ def hola():
                            tienda_url=TIENDA_URL, direccion=SHOWROOM_DIR,
                            cupon=cupon_del_mes(), cupon_porc=CUPON_PORC,
                            origen=origen or 'showroom',
-                           venta=re.sub(r'\D', '', request.args.get('v') or '')[:12])
+                           venta=re.sub(r'\D', '', request.args.get('v') or '')[:12],
+                           # ?vista=1: vista previa desde el panel /opiniones, no guarda nada
+                           vista=request.args.get('vista') == '1')
 
 
 @app.route('/api/opinion', methods=['POST'])

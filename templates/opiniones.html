@@ -34,12 +34,22 @@
   .tag { background:#efebe4; border-radius:6px; padding:1px 8px; font-size:.75rem; }
   .del { margin-left:8px; border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:6px;
          padding:1px 8px; font:inherit; font-size:.75rem; cursor:pointer; }
+  .prev { border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius:20px; padding:6px 14px;
+          font-size:.85rem; text-decoration:none; font-weight:600; }
+  .prev:hover { border-color:var(--ink); }
   .del:hover { color:var(--bad); border-color:var(--bad); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>⭐ Opiniones del showroom</h1>
+
+  <div class="box" style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <span class="lbl" style="margin-right:4px">👁 Ver como cliente</span>
+    <a class="prev" href="/hola?o=showroom&vista=1" target="_blank" rel="noopener">Tarjeta del showroom</a>
+    <a class="prev" href="/hola?o=entrega&v=0000&vista=1" target="_blank" rel="noopener">Link post-entrega</a>
+    <span style="font-size:.8rem;color:var(--muted)">Vista previa: lo que toques no se guarda.</span>
+  </div>
 
   <div class="top">
     <div class="box">

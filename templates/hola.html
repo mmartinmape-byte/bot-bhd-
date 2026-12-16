@@ -210,6 +210,30 @@
   </footer>
 </div>
 
+{% if vista %}
+<div style="position:fixed;top:0;left:0;right:0;z-index:99;background:#111;color:#fff;font:600 .8rem system-ui,sans-serif;text-align:center;padding:8px 12px">
+  👁 Vista previa — así lo ve el cliente. Nada de lo que toques se guarda.
+</div>
+<div style="height:34px"></div>
+<script>
+  // Vista previa: las llamadas a /api/opinion responden de mentira y no tocan la base.
+  (function () {
+    const CUPON = {{ (cupon and {'codigo': cupon.codigo, 'hasta': cupon.hasta.strftime('%d/%m')}) | tojson }};
+    const fetchReal = window.fetch.bind(window);
+    window.fetch = function (url, opts) {
+      if (String(url).indexOf('/api/opinion') === 0) {
+        const body = String(url) === '/api/opinion' ? { ok: true, token: 'vista-previa', cupon: CUPON } : { ok: true };
+        return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return fetchReal(url, opts);
+    };
+    if (navigator.sendBeacon) {
+      const beaconReal = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = (url, data) => String(url).indexOf('/api/opinion') === 0 ? true : beaconReal(url, data);
+    }
+  })();
+</script>
+{% endif %}
 <script>
 (function () {
   const ORIGEN = {{ origen | tojson }};
