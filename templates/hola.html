@@ -4,75 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#eef1fb">
 <title>Brothers Home & Deco</title>
 <link rel="icon" href="/static/logo-bhd.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Mismo estilo que "Créditos Brothers" de la app de ventas: tarjetas brillantes con degradé. */
   :root {
-    --ink: #111111;
-    --muted: #6b6b6b;
-    --line: #e7e3dc;
-    --bg: #f7f5f1;
-    --card: #ffffff;
-    --wa: #25d366;
-    --wa-dk: #128c4a;
-    --star: #e8a817;
-    --r: 18px;
+    --tinta:#141a3a; --gris:#6b7193; --fondo:#eef1fb; --borde:#e3e7f5;
+    --azul:#2f56e6; --azul2:#0c1e69; --rosa2:#b322d4; --lima:#b6f23a;
+    --wa:#25d366; --wa-dk:#128c4a; --star:#f5b316;
+    --brillo: inset 0 1px 0 #ffffff70, inset 0 -8px 18px #00000022;
+    --sombra: 0 10px 30px #1c2b7a14;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
+    font: 15px/1.45 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(120% 70% at 70% -20%, #fff 0, var(--fondo) 55%) fixed, var(--fondo);
+    color: var(--tinta); -webkit-font-smoothing: antialiased; min-height: 100vh;
   }
-  .wrap { max-width: 440px; margin: 0 auto; padding: 28px 16px 40px; }
+  h1, h2 { font-family: Sora, "Plus Jakarta Sans", sans-serif; }
+  .wrap { max-width: 440px; margin: 0 auto; padding: 24px 16px 40px; }
 
-  header { text-align: center; margin-bottom: 22px; }
-  header img { width: 150px; height: auto; mix-blend-mode: multiply; }
-  header h1 { font-size: 1.35rem; font-weight: 700; margin: 10px 0 4px; letter-spacing: -.01em; }
-  header p { margin: 0; color: var(--muted); font-size: .92rem; }
+  header { text-align: center; margin-bottom: 20px; }
+  header .logo { display: inline-block; background: #fff; border-radius: 18px; padding: 8px 16px; box-shadow: 0 6px 18px #1c2b7a14; }
+  header img { width: 130px; height: auto; display: block; }
+  header .eyebrow { font: 800 11px "Plus Jakarta Sans", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--azul); margin-top: 16px; }
+  header h1 { font-size: 26px; font-weight: 800; margin: 4px 0 6px; line-height: 1.1; letter-spacing: -.3px; }
+  header p { margin: 0; color: var(--gris); font-size: .9rem; }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: 20px 18px;
-    margin-bottom: 14px;
+    background: #fff; border-radius: 22px; padding: 20px 18px;
+    margin-bottom: 14px; box-shadow: var(--sombra);
   }
-  .card h2 { font-size: 1.02rem; font-weight: 600; margin: 0 0 4px; }
-  .card .sub { color: var(--muted); font-size: .86rem; margin: 0 0 14px; line-height: 1.45; }
+  .card h2 { font-size: 17px; font-weight: 800; margin: 0 0 4px; }
+  .card .sub { color: var(--gris); font-size: .88rem; margin: 0 0 14px; line-height: 1.45; }
+
+  /* Tarjeta de calificación con degradé azul, como el saldo de Créditos */
+  .card.glossy { position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(140deg, var(--azul2), #1a35a8 55%, var(--azul));
+    box-shadow: var(--brillo), 0 16px 30px -12px #2f56e680; }
+  .card.glossy::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(160deg, #ffffff38 0, #ffffff00 45%); }
+  .card.glossy > * { position: relative; }
+  .card.glossy .sub, .card.glossy .stars-lbl { color: #dfe6ff; }
+  .card.glossy .msg p, .card.glossy label { color: #fff; }
+  .card.glossy label span { color: #c9d4ff; }
 
   .btn {
     display: flex; align-items: center; justify-content: center; gap: 10px;
     width: 100%; min-height: 52px; padding: 14px 18px;
     border: 0; border-radius: 14px; cursor: pointer;
-    font: 600 1rem 'Montserrat', system-ui, sans-serif;
+    font: 800 15px "Plus Jakarta Sans", system-ui, sans-serif;
     text-decoration: none; transition: transform .08s ease, filter .15s ease;
   }
   .btn:active { transform: scale(.98); }
-  .btn-wa { background: var(--wa); color: #fff; }
-  .btn-wa:hover { filter: brightness(.96); }
-  .btn-dark { background: var(--ink); color: #fff; }
-  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn:hover { filter: brightness(1.07); }
+  .btn-wa { background: linear-gradient(145deg, #4ee681, var(--wa-dk)); color: #fff; box-shadow: var(--brillo), 0 10px 22px -10px #128c4a99; }
+  .btn-dark { background: linear-gradient(135deg, var(--azul2), var(--azul)); color: #fff; box-shadow: var(--brillo), 0 8px 18px -8px #2f56e699; }
+  .card.glossy .btn-dark { background: linear-gradient(145deg, #c9f55a, #5fbf12); color: #163100; box-shadow: var(--brillo), 0 10px 22px -10px #5fbf1299; }
+  .card.glossy .btn-dark svg path { fill: #163100; }
+  .btn-ghost { background: #fff; color: var(--tinta); border: 1.5px solid var(--borde); }
   .btn svg { flex: none; }
 
   /* Estrellas */
-  .stars { display: flex; justify-content: center; gap: 6px; margin: 4px 0 2px; }
+  .stars { display: flex; justify-content: center; gap: 4px; margin: 4px 0 2px; }
   .star {
     background: none; border: 0; padding: 4px; cursor: pointer;
-    width: 52px; height: 52px; display: grid; place-items: center;
+    width: 54px; height: 54px; display: grid; place-items: center;
     -webkit-tap-highlight-color: transparent;
   }
-  .star svg { width: 40px; height: 40px; fill: #ddd6ca; transition: fill .12s ease, transform .12s ease; }
-  .star.on svg { fill: var(--star); }
+  .star svg { width: 42px; height: 42px; fill: #ffffff40; transition: fill .12s ease, transform .12s ease; }
+  .star.on svg { fill: var(--star); filter: drop-shadow(0 4px 8px #f5b31666); }
   .star:active svg { transform: scale(.9); }
-  .stars-lbl { text-align: center; color: var(--muted); font-size: .82rem; min-height: 1.2em; margin: 2px 0 0; }
+  .stars-lbl { text-align: center; font: 800 13px "Plus Jakarta Sans", sans-serif; min-height: 1.2em; margin: 2px 0 0; }
 
   .step { display: none; }
   .step.show { display: block; animation: in .25s ease; }
@@ -81,42 +89,45 @@
   .msg .big { font-size: 1.6rem; }
   .msg p { margin: 6px 0 0; line-height: 1.45; font-size: .95rem; }
 
-  label { display: block; font-size: .8rem; font-weight: 600; margin: 12px 0 6px; }
-  label span { font-weight: 400; color: var(--muted); }
+  label { display: block; font: 800 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: 1.2px; text-transform: uppercase; margin: 14px 0 6px; }
+  label span { font-weight: 600; text-transform: none; letter-spacing: 0; }
   textarea, input {
-    width: 100%; font: 400 1rem 'Montserrat', system-ui, sans-serif; color: var(--ink);
-    border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff;
+    width: 100%; font: 600 15px "Plus Jakarta Sans", system-ui, sans-serif; color: var(--tinta);
+    border: 1.5px solid var(--borde); border-radius: 12px; padding: 12px 14px; background: #f8f9fe;
   }
   textarea { min-height: 96px; resize: vertical; }
-  textarea:focus, input:focus { outline: none; border-color: var(--ink); }
+  textarea:focus, input:focus { outline: none; border-color: var(--azul); background: #fff; box-shadow: 0 0 0 4px #2f56e620; }
   .row-gap { display: grid; gap: 10px; margin-top: 14px; }
-  .small-link { display: block; text-align: center; margin-top: 12px; color: var(--muted); font-size: .82rem; }
-  .err { color: #b42318; font-size: .85rem; margin-top: 8px; min-height: 1em; }
+  .small-link { display: block; text-align: center; margin-top: 12px; color: #dfe6ff; font-size: .82rem; font-weight: 700; }
+  .err { color: #ffb3b8; font-size: .85rem; font-weight: 700; margin-top: 8px; min-height: 1em; }
 
   .links a { display: flex; align-items: center; justify-content: space-between; padding: 14px 2px;
-             color: var(--ink); text-decoration: none; font-weight: 500; border-top: 1px solid var(--line); }
+             color: var(--tinta); text-decoration: none; font-weight: 800; border-top: 1px solid #f0f2fa; }
   .links a:first-child { border-top: 0; padding-top: 2px; }
-  .links a span { color: var(--muted); }
+  .links a span { color: var(--azul); }
 
   /* Cupón de agradecimiento */
-  .regalo { background: #fbf6ea; border-radius: 12px; padding: 10px 12px; font-size: .86rem;
-            line-height: 1.45; margin: 0 0 14px; text-align: center; }
-  .cupon { display: none; margin-top: 16px; border: 1.5px dashed var(--star); border-radius: 14px;
-           padding: 14px; text-align: center; background: #fffaf0; }
+  .regalo { background: #ffffff1f; border-radius: 14px; padding: 10px 12px; font-size: .86rem;
+            line-height: 1.45; margin: 0 0 14px; text-align: center; color: #fff; }
+  .cupon { display: none; margin-top: 16px; border-radius: 18px; padding: 16px; text-align: center; color: var(--tinta);
+           background: #fff; box-shadow: 0 10px 24px -10px #00000040; }
   .cupon.show { display: block; animation: in .25s ease; }
   .cupon p { margin: 0; font-size: .88rem; line-height: 1.45; }
-  .cupon .codigo { font-size: 1.35rem; font-weight: 700; letter-spacing: .06em; margin: 8px 0; }
+  .cupon .codigo { font: 800 24px Sora, sans-serif; letter-spacing: 1.5px; margin: 8px 0; color: var(--rosa2);
+                   border: 2px dashed #e7c3f3; border-radius: 12px; padding: 8px; }
   .cupon .btn { min-height: 44px; padding: 10px 14px; font-size: .92rem; margin-top: 8px; }
-  .cupon .vence { color: var(--muted); font-size: .78rem; margin-top: 8px; }
+  .card.glossy .cupon .btn-dark { background: linear-gradient(135deg, var(--azul2), var(--azul)); color: #fff; }
+  .cupon .vence { color: var(--gris); font-size: .78rem; margin-top: 8px; }
 
-  footer { text-align: center; color: var(--muted); font-size: .8rem; line-height: 1.6; margin-top: 22px; }
+  footer { text-align: center; color: var(--gris); font-size: .8rem; line-height: 1.6; margin-top: 22px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <img src="/static/logo-bhd.png" alt="Brothers Home & Deco">
+    <div class="logo"><img src="/static/logo-bhd.png" alt="Brothers Home & Deco"></div>
+    <div class="eyebrow">Brothers Home &amp; Deco</div>
     <h1>¡Gracias por visitarnos!</h1>
     <p>Showroom · {{ direccion }}</p>
   </header>
@@ -133,7 +144,7 @@
   </section>
 
   <!-- Calificación -->
-  <section class="card" id="card-rate">
+  <section class="card glossy" id="card-rate">
     <h2>¿Cómo fue tu experiencia?</h2>
     <p class="sub">Tocá las estrellas. Nos ayuda muchísimo.</p>
     {% if cupon %}
@@ -214,7 +225,7 @@
 <div style="position:fixed;top:0;left:0;right:0;z-index:99;background:#111;color:#fff;font:600 .8rem system-ui,sans-serif;text-align:center;padding:8px 12px">
   👁 Vista previa — así lo ve el cliente. Nada de lo que toques se guarda.
 </div>
-<div style="height:34px"></div>
+<style>body{padding-top:36px}</style>
 <script>
   // Vista previa: las llamadas a /api/opinion responden de mentira y no tocan la base.
   (function () {
