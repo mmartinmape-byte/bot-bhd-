@@ -4,105 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Opiniones BHD</title>
+<title>Opiniones · BHD</title>
+<link rel="icon" href="/static/logo-bhd.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#111; --muted:#6b6b6b; --line:#e7e3dc; --bg:#f7f5f1; --card:#fff; --star:#e8a817; --bad:#b42318; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
-  h1 { font-size: 1.3rem; margin: 0 0 16px; }
-  .top { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
-  .lbl { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
-  .big { font-size:2rem; font-weight:700; margin-top:4px; }
-  .big small { font-size:1rem; color:var(--star); }
-  .bar { display:grid; grid-template-columns: 34px 1fr 32px; align-items:center; gap:8px; font-size:.85rem; margin:5px 0; }
-  .bar div { height:8px; background:#efebe4; border-radius:6px; overflow:hidden; }
-  .bar div i { display:block; height:100%; background:var(--star); }
-  .bar span:last-child { text-align:right; color:var(--muted); }
-  .filtros { display:flex; gap:8px; flex-wrap:wrap; margin: 4px 0 12px; }
-  .filtros button { border:1.5px solid var(--line); background:#fff; border-radius:20px; padding:6px 14px; cursor:pointer; font:inherit; font-size:.85rem; }
-  .filtros button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .item { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
-  .item.bad { border-left: 4px solid var(--bad); }
-  .head { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); }
-  .st { color:var(--star); font-size:1.05rem; letter-spacing:1px; }
-  .com { margin:8px 0 0; line-height:1.5; white-space:pre-wrap; }
-  .who { margin-top:8px; font-size:.85rem; }
-  .who a { color:#128c4a; font-weight:600; text-decoration:none; }
-  .empty { text-align:center; color:var(--muted); padding:40px 0; }
-  .tag { background:#efebe4; border-radius:6px; padding:1px 8px; font-size:.75rem; }
-  .del { margin-left:8px; border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:6px;
-         padding:1px 8px; font:inherit; font-size:.75rem; cursor:pointer; }
-  .prev { border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius:20px; padding:6px 14px;
-          font-size:.85rem; text-decoration:none; font-weight:600; }
-  .prev:hover { border-color:var(--ink); }
-  .del:hover { color:var(--bad); border-color:var(--bad); }
+/* Mismo estilo que "Créditos Brothers" de la app de ventas: tarjetas brillantes con degradé. */
+:root{--tinta:#141a3a;--gris:#6b7193;--fondo:#eef1fb;--borde:#e3e7f5;--azul:#2f56e6;--azul2:#0c1e69;--rosa2:#b322d4;--lima:#b6f23a;--lima2:#5fbf12;--celeste2:#2a6bd8;--rojo:#e5484d;--star:#f5b316;--brillo:inset 0 1px 0 #ffffff70,inset 0 -8px 18px #00000022;--sombra:0 10px 30px #1c2b7a14}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 70% -20%,#fff 0,var(--fondo) 55%) fixed,var(--fondo);color:var(--tinta);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 28px 40px}
+h1,h2,h3{font-family:Sora,"Plus Jakarta Sans",sans-serif}
+h1{font-size:30px;font-weight:800;margin:0;line-height:1.1}
+h3{margin:22px 0 10px;font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rosa2)}
+.cabeza{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.logo{background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 6px 18px #1c2b7a14}.logo img{height:44px;display:block}
+.eyebrow{font:800 11px "Plus Jakarta Sans",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--azul)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--azul2),var(--azul));color:#fff;border:0;border-radius:14px;padding:11px 16px;text-decoration:none;font:800 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:var(--brillo),0 8px 18px -8px #2f56e699}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.55;cursor:default}
+.ghost{background:#fff;color:var(--tinta);border:1.5px solid var(--borde);box-shadow:none}.ghost:hover{background:#f8f9fe}
+.small{padding:6px 11px;font-size:12.5px;border-radius:11px}
+.glossy{position:relative;overflow:hidden;color:#fff;box-shadow:var(--brillo),0 16px 30px -12px var(--s,#2f56e680)}
+.glossy::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffffff38 0,#ffffff00 45%);pointer-events:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 20px}
+.cards .card{border-radius:22px;padding:16px 18px 18px}
+.cards .card small{font:800 10.5px "Plus Jakarta Sans",sans-serif;letter-spacing:1.4px;text-transform:uppercase;opacity:.9}
+.cards .card b{display:block;font:800 30px Sora,sans-serif;margin-top:6px;letter-spacing:-.5px}
+.cards .card span{display:block;font-size:12.5px;opacity:.85}
+.c-azul{background:linear-gradient(140deg,var(--azul2),#1a35a8 55%,var(--azul))}
+.c-rosa{background:linear-gradient(145deg,#ff7ccc,var(--rosa2));--s:#b322d480}
+.c-lima{background:linear-gradient(145deg,#c9f55a,var(--lima2));color:#163100!important;--s:#5fbf1280}
+.c-celeste{background:linear-gradient(145deg,#6fd8ff,var(--celeste2));--s:#2a6bd880}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:6px}
+.panel{background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sombra)}
+.panel>strong{font:800 16px Sora,sans-serif}
+.muted{color:var(--gris);font-size:13px}
+.bar{display:grid;grid-template-columns:38px 1fr 34px;align-items:center;gap:10px;font:800 13px "Plus Jakarta Sans",sans-serif;margin:9px 0}
+.bar div{height:10px;background:#eef1fb;border-radius:99px;overflow:hidden}
+.bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--azul2),var(--azul))}
+.bar span:last-child{text-align:right;color:var(--gris)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.filtros button{border:1.5px solid var(--borde);background:#fff;color:var(--tinta);border-radius:999px;padding:8px 15px;cursor:pointer;font:800 13px "Plus Jakarta Sans",sans-serif}
+.filtros button.on{background:linear-gradient(135deg,var(--azul2),var(--azul));color:#fff;border-color:transparent;box-shadow:var(--brillo)}
+.item{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--sombra);border-left:5px solid transparent}
+.item.bad{border-left-color:var(--rojo)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st{color:var(--star);font-size:19px;letter-spacing:2px}.st i{color:#e3e7f5;font-style:normal}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--gris);font-size:13px}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font:800 11.5px "Plus Jakarta Sans",sans-serif;background:#eef1fb;color:var(--gris);white-space:nowrap}
+.chip.ok{background:#e3f9d3;color:#24620b}.chip.warn{background:#fff1d6;color:#7a4b00}
+.com{margin:10px 0 0;line-height:1.55;white-space:pre-wrap}
+.who{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.avatar{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 12.5px Sora,sans-serif;color:#fff;background:linear-gradient(135deg,#ec3fa8,#8b5cf6)}
+.wa{color:#128c4a;text-decoration:none;font-weight:800}
+.del{margin-left:4px;color:var(--rojo);border-color:#f7c9cc}
+.empty{text-align:center;color:var(--gris);padding:40px 0}
+.cupon b{font-family:Sora,sans-serif}
+@media(max-width:760px){main{padding:14px}.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <h1>⭐ Opiniones del showroom</h1>
+<body><main>
+{% set con_google = filas | selectattr('fue_google') | list | length %}
+{% set buenas = filas | selectattr('estrellas', 'ge', 4) | list | length %}
+{% set malas = total - buenas %}
 
-  <div class="box" style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <span class="lbl" style="margin-right:4px">👁 Ver como cliente</span>
-    <a class="prev" href="/hola?o=showroom&vista=1" target="_blank" rel="noopener">Tarjeta del showroom</a>
-    <a class="prev" href="/hola?o=entrega&v=0000&vista=1" target="_blank" rel="noopener">Link post-entrega</a>
-    <span style="font-size:.8rem;color:var(--muted)">Vista previa: lo que toques no se guarda.</span>
+<div class="cabeza">
+  <div class="logo"><img src="/static/logo-bhd.png" alt="Brothers Home & Deco"></div>
+  <div><div class="eyebrow">Showroom y entregas</div><h1>Opiniones</h1></div>
+</div>
+
+<div class="cards">
+  <div class="card glossy c-azul"><small>Promedio</small><b>{{ promedio }} ★</b><span>{{ total }} calificaci{{ 'ón' if total == 1 else 'ones' }}</span></div>
+  <div class="card glossy c-rosa"><small>Buenas (4–5 ★)</small><b>{{ buenas }}</b><span>{{ ((buenas * 100 / total) | round | int) if total else 0 }} % del total</span></div>
+  <div class="card glossy c-lima"><small>Fueron a Google</small><b>{{ con_google }}</b><span>tocaron “Dejar reseña”</span></div>
+  <div class="card glossy c-celeste"><small>Para mejorar</small><b>{{ malas }}</b><span>1–3 ★, quedan privadas</span></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <strong>Reparto por estrellas</strong>
+    {% for n, c in por_estrella.items() %}
+    <div class="bar"><span>{{ n }} ★</span><div><i style="width: {{ (c * 100 / total) if total else 0 }}%"></i></div><span>{{ c }}</span></div>
+    {% endfor %}
   </div>
-
-  <div class="top">
-    <div class="box">
-      <div class="lbl">Promedio</div>
-      <div class="big">{{ promedio }} <small>★</small></div>
-      <div style="color:var(--muted);font-size:.85rem">{{ total }} calificaci{{ 'ón' if total == 1 else 'ones' }}</div>
+  <div class="panel">
+    <strong>👁 Ver como cliente</strong> <span class="muted">· vista previa, lo que toques no se guarda</span>
+    <div class="acciones">
+      <a class="btn" href="/hola?o=showroom&vista=1" target="_blank" rel="noopener">Tarjeta del showroom</a>
+      <a class="btn ghost" href="/hola?o=entrega&v=0000&vista=1" target="_blank" rel="noopener">Link post-entrega</a>
     </div>
-    <div class="box">
-      {% for n, c in por_estrella.items() %}
-      <div class="bar">
-        <span>{{ n }} ★</span>
-        <div><i style="width: {{ (c * 100 / total) if total else 0 }}%"></i></div>
-        <span>{{ c }}</span>
-      </div>
-      {% endfor %}
-    </div>
+    <p class="muted cupon" style="margin:16px 0 0">
+      {% if cupon %}🎁 Cupón del mes: <b style="color:var(--tinta)">{{ cupon.codigo }}</b> (10 % OFF, vence {{ cupon.hasta.strftime('%d/%m') }}){% if cupon.usos is not none %} · usado <b style="color:var(--tinta)">{{ cupon.usos }}</b> {{ 'vez' if cupon.usos == 1 else 'veces' }} en la tienda{% endif %}
+      {% else %}🎁 Cupón del mes: no disponible — falta el permiso “Cupones” de Tienda Nube (reconectar en /tn/conectar).{% endif %}
+    </p>
   </div>
+</div>
 
-  <p style="font-size:.85rem;color:#6b6b6b;margin:0 0 14px">
-    {% if cupon %}🎁 Cupón del mes: <strong style="color:#111">{{ cupon.codigo }}</strong> (10 % OFF, vence {{ cupon.hasta.strftime('%d/%m') }}){% if cupon.usos is not none %} · usado <strong style="color:#111">{{ cupon.usos }}</strong> {{ 'vez' if cupon.usos == 1 else 'veces' }} en la tienda{% endif %}
-    {% else %}🎁 Cupón del mes: no disponible — falta el permiso "Cupones" de Tienda Nube (reconectar en /tn/conectar).{% endif %}
-  </p>
+<h3>Calificaciones</h3>
+<div class="filtros">
+  <button class="on" data-f="todas">Todas</button>
+  <button data-f="bad">Para mejorar (1–3 ★)</button>
+  <button data-f="com">Con comentario</button>
+</div>
 
-  <div class="filtros">
-    <button class="on" data-f="todas">Todas</button>
-    <button data-f="bad">Para mejorar (1–3 ★)</button>
-    <button data-f="com">Con comentario</button>
+{% if not filas %}
+  <div class="panel empty">Todavía no hay calificaciones.</div>
+{% endif %}
+{% for f in filas %}
+<div class="item{{ ' bad' if f.estrellas <= 3 }}" data-bad="{{ 1 if f.estrellas <= 3 else 0 }}" data-com="{{ 1 if f.comentario else 0 }}">
+  <div class="head">
+    <span class="st">{{ '★' * f.estrellas }}<i>{{ '★' * (5 - f.estrellas) }}</i></span>
+    <span class="meta">{{ f.fecha }}
+      <span class="chip">{{ f.origen or 'showroom' }}</span>
+      {% if f.venta %}<span class="chip">Venta #{{ f.venta }}</span>{% endif %}
+      {% if f.fue_google %}<span class="chip ok">✓ fue a Google</span>{% elif f.fue_google == '' and f.estrellas >= 4 %}<span class="chip warn">no siguió a Google</span>{% endif %}
+      <button class="btn ghost small del" type="button" data-id="{{ f.id }}" title="Borrar esta calificación">Borrar</button>
+    </span>
   </div>
-
-  {% if not filas %}
-    <div class="empty">Todavía no hay calificaciones.</div>
-  {% endif %}
-  {% for f in filas %}
-  <div class="item{{ ' bad' if f.estrellas <= 3 }}" data-bad="{{ 1 if f.estrellas <= 3 else 0 }}" data-com="{{ 1 if f.comentario else 0 }}">
-    <div class="head">
-      <span class="st">{{ '★' * f.estrellas }}<span style="color:#ddd6ca">{{ '★' * (5 - f.estrellas) }}</span></span>
-      <span>{{ f.fecha }} · <span class="tag">{{ f.origen or 'showroom' }}</span>{% if f.venta %} <span class="tag">Venta #{{ f.venta }}</span>{% endif %}{% if f.fue_google %} <span class="tag" style="background:#e3f4e6;color:#1e7b34">✓ fue a Google</span>{% elif f.fue_google == '' and f.estrellas >= 4 %} <span class="tag" style="background:#fdf0e3;color:#a35a00">no siguió a Google</span>{% endif %}
-        <button class="del" type="button" data-id="{{ f.id }}" title="Borrar esta calificación">Borrar</button></span>
-    </div>
-    {% if f.comentario %}<p class="com">{{ f.comentario }}</p>{% endif %}
-    {% if f.nombre or f.telefono %}
-    <div class="who">
-      {{ f.nombre or 'Sin nombre' }}
-      {% if f.wa %}
-        · <a href="https://wa.me/{{ f.wa }}" target="_blank" rel="noopener">WhatsApp {{ f.telefono }}</a>
-      {% elif f.telefono %}
-        · Tel: {{ f.telefono }}
-      {% endif %}
-    </div>
+  {% if f.comentario %}<p class="com">{{ f.comentario }}</p>{% endif %}
+  {% if f.nombre or f.telefono %}
+  <div class="who">
+    <span class="avatar">{{ ((f.nombre or '?').split()[:2] | map('first') | join) | upper }}</span>
+    {{ f.nombre or 'Sin nombre' }}
+    {% if f.wa %}
+      · <a class="wa" href="https://wa.me/{{ f.wa }}" target="_blank" rel="noopener">WhatsApp {{ f.telefono }}</a>
+    {% elif f.telefono %}
+      <span class="muted">· Tel: {{ f.telefono }}</span>
     {% endif %}
   </div>
-  {% endfor %}
+  {% endif %}
 </div>
+{% endfor %}
+</main>
 <script>
   document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.filtros button').forEach(x => x.classList.toggle('on', x === b));
